@@ -2,13 +2,24 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 class Palindrome_Checker_App {
     public static void main(String[] args) {
-        // Display welcome message
-        System.out.println("Welcome to the Palindrome Checker Management System");
+        String input = "madam";
 
-        // Display application version
-        System.out.println("Version : 1.0");
+        boolean isPalindrome = true;
 
-        // Display initialization message
-        System.out.println("System initialized successfully.");
+        // Loop only till half of the string length
+        for (int i = 0; i < input.length() / 2; i++) {
+
+            if (input.charAt(i) != input.charAt(input.length() - i - 1)) {
+                isPalindrome = false;
+                break;
+            }
+        }
+
+        // Print result
+        if (isPalindrome) {
+            System.out.println("The string \"" + input + "\" is a Palindrome.");
+        } else {
+            System.out.println("The string \"" + input + "\" is NOT a Palindrome.");
+        }
     }
 }
