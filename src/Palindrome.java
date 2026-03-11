@@ -4,37 +4,45 @@ import java.util.*;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 class Palindrome_Checker_App {
     public static void main(String[] args) {
-        // Input string
-        String input = "madam";
+        String input = "radar";
 
-        // Call recursive method
-        boolean result = checkPalindrome(input, 0, input.length() - 1);
+        // Create service object
+        PalindromeService service = new PalindromeService();
+
+        // Call palindrome check method
+        boolean result = service.checkPalindrome(input);
 
         // Print result
         System.out.println("Input : " + input);
         System.out.println("Is Palindrome? : " + result);
     }
+}
+
+/**
+ * Service class that contains palindrome logic.
+ */
+class PalindromeService {
 
     /**
-     * Recursively checks whether a string is a palindrome
-     * @param s input string
-     * @param start starting index
-     * @param end ending index
-     * @return true if palindrome, otherwise false
+     * Checks whether the input string is a palindrome.
+     * @param input input string
+     * @return true if palindrome, false otherwise
      */
-    private static boolean checkPalindrome(String s, int start, int end) {
+    public boolean checkPalindrome(String input) {
 
-        // Base condition
-        if (start >= end) {
-            return true;
+        int start = 0;
+        int end = input.length() - 1;
+
+        while (start < end) {
+
+            if (input.charAt(start) != input.charAt(end)) {
+                return false;
+            }
+
+            start++;
+            end--;
         }
 
-        // Check characters
-        if (s.charAt(start) != s.charAt(end)) {
-            return false;
-        }
-
-        // Recursive call
-        return checkPalindrome(s, start + 1, end - 1);
+        return true;
     }
 }
