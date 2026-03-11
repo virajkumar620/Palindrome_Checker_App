@@ -6,45 +6,31 @@ class Palindrome_Checker_App {
     public static void main(String[] args) {
         String input = "level";
 
-        // Choose strategy
-        PalindromeStrategy strategy = new StackStrategy();
+        // Start time
+        long startTime = System.nanoTime();
 
-        // Execute selected strategy
-        boolean result = strategy.check(input);
+        // Palindrome check logic
+        boolean isPalindrome = true;
+        int start = 0;
+        int end = input.length() - 1;
 
-        System.out.println("Input : " + input);
-        System.out.println("Is Palindrome? : " + result);
-    }
-}
-
-/**
- * Strategy Interface
- */
-interface PalindromeStrategy {
-    boolean check(String input);
-}
-
-/**
- * Stack-based palindrome strategy
- */
-class StackStrategy implements PalindromeStrategy {
-
-    public boolean check(String input) {
-
-        java.util.Stack<Character> stack = new java.util.Stack<>();
-
-        // Push characters into stack
-        for (char c : input.toCharArray()) {
-            stack.push(c);
-        }
-
-        // Compare with original
-        for (char c : input.toCharArray()) {
-            if (c != stack.pop()) {
-                return false;
+        while (start < end) {
+            if (input.charAt(start) != input.charAt(end)) {
+                isPalindrome = false;
+                break;
             }
+            start++;
+            end--;
         }
 
-        return true;
+        // End time
+        long endTime = System.nanoTime();
+
+        long executionTime = endTime - startTime;
+
+        // Print results
+        System.out.println("Input : " + input);
+        System.out.println("Is Palindrome? : " + isPalindrome);
+        System.out.println("Execution Time : " + executionTime + " ns");
     }
 }
