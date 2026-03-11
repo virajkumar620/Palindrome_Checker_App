@@ -1,27 +1,36 @@
+import java.util.LinkedList;
+import java.util.Queue;
 import java.util.Stack;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 class Palindrome_Checker_App {
     public static void main(String[] args) {
-        // Declare and initialize input string
-        String input = "noon";
+        // Define input string
+        String input = "civic";
 
-        // Create a stack to store characters
+        // Create Queue (FIFO)
+        Queue<Character> queue = new LinkedList<>();
+
+        // Create Stack (LIFO)
         Stack<Character> stack = new Stack<>();
 
-        // Push each character of the string into the stack
+        // Insert characters into both structures
         for (char c : input.toCharArray()) {
-            stack.push(c);
+            queue.add(c);   // enqueue
+            stack.push(c);  // push
         }
 
         // Assume palindrome initially
         boolean isPalindrome = true;
 
-        // Compare popped characters with original string
-        for (char c : input.toCharArray()) {
+        // Compare characters
+        while (!queue.isEmpty()) {
 
-            if (c != stack.pop()) {
+            char fromQueue = queue.remove(); // dequeue
+            char fromStack = stack.pop();    // pop
+
+            if (fromQueue != fromStack) {
                 isPalindrome = false;
                 break;
             }
